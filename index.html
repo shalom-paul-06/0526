@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <form id="registrationForm">
+        <div id="main">
+            <div>
+                <label for="user">Username</label>
+                <input type="text" name="user" id="user">
+            </div>
+
+            <div>
+                <label for="phone">Phone Number</label>
+                <input type="number" name="phone" id="phone">
+            </div>
+
+            <div>
+                <label for="pass">Password</label>
+                <input type="password" name="pass" id="pass">
+            </div>
+
+            <div>
+                <label for="event">Events</label>
+                <select name="event" id="event">
+          <option value="">---select---</option>
+          <option value="games">Games</option>
+          <option value="dance">Dance</option>
+          <option value="drama">Drama</option>
+        </select>
+            </div>
+
+            <button type="submit" id="btn">Register</button>
+        </div>
+    </form>
+
+    <script>
+        const form = document.getElementById("registrationForm");
+
+        form.addEventListener("submit", function(event) {
+
+            const username = document.getElementById("user").value;
+            const phone = document.getElementById("phone").value;
+            const password = document.getElementById("pass").value;
+            const eventChoice = document.getElementById("event").value;
+
+            if (username === "") {
+                alert("Username is required!");
+                return;
+            }
+            if (phone.length < 10) {
+                alert("Phone number must be at least 10 digits!");
+                return;
+            }
+            if (password.length < 6) {
+                alert("Password must be at least 6 characters!");
+                return;
+            }
+            if (eventChoice === "") {
+                alert("Please select an event!");
+                return;
+            }
+
+            alert("Registration successful!");
+            form.reset();
+        });
+    </script>
+</body>
+
+</html>
